@@ -356,8 +356,35 @@ details p { padding: 0 0 16px; color: var(--muted); }
 .hero__in > *, .try > *, .try__out > *, .pan > *, .data > *, .minyam > *, .plans > *, .pos > *, .pos__out > *, .dl__in > *, .ui-tx > *, .ui-rows li > * { min-width: 0; }
 
 /* phones: the mascot goes above the cards instead of taking a column from them (the amount, the label and the note need the width) */
-@media (max-width: 440px) { .try__out, .pos__out { grid-template-columns: minmax(0, 1fr); } .try__mascot, .pos__mascot { width: 96px; } }
+@media (max-width: 440px) { .pos__out { grid-template-columns: minmax(0, 1fr); } .pos__mascot { width: 96px; } }
 @media (max-width: 359px) { .txc { grid-template-columns: 28px minmax(0, 1fr); } .txc i { grid-row: 1 / span 3; } .txc b { grid-column: 2; text-align: left; } .txc strong { white-space: normal; overflow-wrap: anywhere; } }
 
 /* phones: the value of a row goes under its label ("Rp1.380.000 Matches" is too wide to sit beside it) */
 @media (max-width: 420px) { .ui-rows li { grid-template-columns: 24px minmax(0, 1fr); } .ui-rows li > i { grid-row: 1 / span 2; } .ui-rows li b { grid-column: 2; text-align: left; overflow-wrap: anywhere; } }
+
+/* phones: the demo is compact so the sentence, the example chips and all the result cards fit one screen */
+@media (max-width: 440px) {
+  .try { margin-top: 16px; gap: 12px; }
+  .try__label { margin-bottom: 6px; }
+  .try__box textarea { min-height: 0; height: 104px; overflow: hidden; padding: 10px 12px 10px 46px; font-size: .9rem; line-height: 1.4; }
+  .try__mic { left: 10px; top: 10px; }
+  .try__mic i { font-size: 1.3rem; }
+  .try__btns { margin-top: 8px; }
+  .try__btns .btn { min-height: 38px; padding: 6px 14px; font-size: .9rem; }
+  /* the example chips are one row that slides sideways instead of three rows */
+  .chips { flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin-top: 8px; padding-bottom: 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; white-space: nowrap; padding: 5px 10px; font-size: .8rem; }
+  .try .note { margin: 6px 0 0; font-size: .74rem; line-height: 1.35; }
+  .try__out { grid-template-columns: minmax(0, 1fr); }
+  .try__mascot { display: none; }
+  .txs { min-height: 0; }
+  .txlist { gap: 5px; }
+  .txc { padding: 5px 10px 5px 9px; gap: 0 8px; grid-template-columns: 26px minmax(0, 1fr) auto; line-height: 1.25; }
+  .txc i { font-size: 1.2rem; }
+  .txc b { font-size: .92rem; }
+  .txc strong { font-size: .68rem; }
+  .txc span { font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .txsum { margin-top: 6px; font-size: .84rem; line-height: 1.3; gap: 0 12px; }
+}
+@media (max-width: 359px) { .txc { grid-template-columns: 24px minmax(0, 1fr); } }
