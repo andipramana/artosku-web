@@ -358,3 +358,6 @@ details p { padding: 0 0 16px; color: var(--muted); }
 /* phones: the mascot goes above the cards instead of taking a column from them (the amount, the label and the note need the width) */
 @media (max-width: 440px) { .try__out, .pos__out { grid-template-columns: minmax(0, 1fr); } .try__mascot, .pos__mascot { width: 96px; } }
 @media (max-width: 359px) { .txc { grid-template-columns: 28px minmax(0, 1fr); } .txc i { grid-row: 1 / span 3; } .txc b { grid-column: 2; text-align: left; } .txc strong { white-space: normal; overflow-wrap: anywhere; } }
+
+/* phones: the value of a row goes under its label ("Rp1.380.000 Matches" is too wide to sit beside it) */
+@media (max-width: 420px) { .ui-rows li { grid-template-columns: 24px minmax(0, 1fr); } .ui-rows li > i { grid-row: 1 / span 2; } .ui-rows li b { grid-column: 2; text-align: left; overflow-wrap: anywhere; } }
