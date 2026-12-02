@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Izinkan akses ke Artosku</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<meta name="theme-color" content="#538248" />
+<link rel="icon" href="/assets/artosku-app-icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/styles.css" />
+<style>
+  .consent { max-width: 30rem; margin: 0 auto; padding: clamp(7rem, 12vw, 9rem) 1.25rem 4rem; }
+  .consent__card { background: var(--bg-soft); border-radius: 1.25rem; padding: 1.5rem; }
+  .consent h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 .75rem; }
+  .consent p { margin: 0 0 .75rem; }
+  .consent ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .consent li { margin-bottom: .35rem; }
+  .consent__who { font-weight: 700; word-break: break-all; }
+  .consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1rem; }
+  .consent__actions .btn { width: 100%; justify-content: center; white-space: nowrap; }
+  .consent label { display: block; font-weight: 600; margin: .75rem 0 .25rem; }
+  .consent input { width: 100%; box-sizing: border-box; padding: .7rem .8rem; border-radius: .6rem; border: 1px solid #c9d4c6; font: inherit; }
+  .consent__error { color: #b3261e; font-weight: 600; }
+  .consent__small { font-size: .875rem; opacity: .8; }
+  .consent__divider { text-align: center; margin: 1rem 0; opacity: .7; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="navbar is-scrolled" id="navbar"><div class="container navbar__inner"><a href="/" class="brand"><img src="/assets/logo-primer.svg" alt="Artosku" width="118" height="32" class="brand__logo" /></a></div></header>
+<main id="main" class="consent">
+  <div class="consent__card">
+    <p id="loading">Memuat…</p>
+
+    <section id="problem" hidden>
+      <h1>Tautan tidak bisa dipakai</h1>
+      <p id="problemText"></p>
+      <p class="consent__small">Mulai lagi dari aplikasi Claude: Pengaturan, Konektor, lalu Artosku.</p>
+    </section>
+
+    <section id="login" hidden>
+      <h1>Masuk ke Artosku</h1>
+      <p>Masuk dengan akun Artosku yang sama dengan di aplikasi, lalu lanjut memberi izin.</p>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required />
+        <label for="password">Kata sandi</label>
+        <input id="password" type="password" autocomplete="current-password" required />
+        <p id="loginError" class="consent__error" role="alert" hidden></p>
+        <div class="consent__actions" style="grid-template-columns: 1fr;">
+          <button class="btn btn--primary" type="submit" id="loginButton">Masuk</button>
+        </div>
+      </form>
+      <p class="consent__divider">atau</p>
+      <div class="consent__actions" style="grid-template-columns: 1fr;">
+        <button class="btn btn--ghost" type="button" id="googleButton">Masuk dengan Google</button>
+      </div>
+    </section>
+
+    <section id="ask" hidden>
+      <h1><span id="clientName">Claude</span> ingin tersambung ke akun Artosku-mu</h1>
+      <p>Kamu masuk sebagai <span class="consent__who" id="userEmail"></span>.</p>
+      <p>Kalau kamu izinkan, Claude bisa:</p>
+      <ul>
+        <li>membaca saldo, transaksi, anggaran, laporan, utang, cicilan, tabungan, dan daftar belanja;</li>
+        <li>menambah transaksi, memindahkan uang antar wallet, menambah anggaran, dan mencatat bayar utang atau cicilan;</li>
+        <li>mengubah atau menghapus hanya setelah kamu setuju di Claude.</li>
+      </ul>
+      <p class="consent__small">Wallet bersama dan Mode Bisnis tidak bisa diakses. Kamu bisa memutus sambungan kapan saja di Artosku, Lainnya, Sambungkan ke Claude. Izinkan hanya bila kamu sendiri yang baru menyambungkannya dari Claude.</p>
+      <p class="consent__small">Setelah ini kamu dikembalikan ke <span id="redirectHost"></span>.</p>
+      <p id="askError" class="consent__error" role="alert" hidden></p>
+      <div class="consent__actions">
+        <button class="btn btn--ghost" type="button" id="denyButton">Tolak</button>
+        <button class="btn btn--primary" type="button" id="approveButton">Izinkan</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+// The consent page of the Supabase OAuth server (Task 179b): Supabase Auth sends the browser here with ?authorization_id=...,
+// the signed-in person sees who asks and answers Izinkan or Tolak, and Auth gives back the address to return to.
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
+
+// Public values (the anon key is in the app as well); nothing secret is on this page.
+const SUPABASE_URL = 'https://klafrhlcxyyxdbrdenwk.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtsYWZyaGxjeHl5eGRicmRlbndrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ1NDAzNTMsImV4cCI6MjEwMDExNjM1M30.EaNjyS4dmDuzWh04hXm1HCRDw6XXq93tqxgz3Za70us';
+
+const $ = (id) => document.getElementById(id);
+const show = (id) => {
+  for (const s of ['loading', 'problem', 'login', 'ask']) $(s).hidden = s !== id;
+};
+
+// not inside another page (clickjacking): GitHub Pages cannot send frame headers, so the page checks itself
+if (window.top !== window.self) {
+  document.body.innerHTML = '';
+  throw new Error('framed');
+}
+
+const authorizationId = new URLSearchParams(location.search).get('authorization_id');
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
+
+function problem(text) {
+  $('problemText').textContent = text;
+  show('problem');
+}
+
+function redirectTo(url) {
+  // only the address Auth gives back after the answer (the registered callback of the client)
+  location.assign(url);
+}
+
+async function loadDetails() {
+  const { data, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId);
+  if (error || !data) {
+    problem('Permintaan izin ini sudah tidak berlaku atau tidak ditemukan.');
+    return;
+  }
+  if (data.redirect_url) {
+    // the access was already given: Auth only returns the address to go on to
+    redirectTo(data.redirect_url);
+    return;
+  }
+  $('clientName').textContent = (data.client && data.client.name) || 'Claude';
+  $('userEmail').textContent = (data.user && data.user.email) || '';
+  try {
+    $('redirectHost').textContent = new URL(data.redirect_uri).host;
+  } catch (_) {
+    $('redirectHost').textContent = 'aplikasi yang meminta';
+  }
+  show('ask');
+}
+
+async function start() {
+  if (!authorizationId) {
+    problem('Alamat ini tidak memuat nomor permintaan izin.');
+    return;
+  }
+  const { data } = await supabase.auth.getSession();
+  if (!data.session) {
+    show('login');
+    return;
+  }
+  await loadDetails();
+}
+
+async function answer(approve) {
+  $('approveButton').disabled = true;
+  $('denyButton').disabled = true;
+  $('askError').hidden = true;
+  const call = approve ? supabase.auth.oauth.approveAuthorization(authorizationId) : supabase.auth.oauth.denyAuthorization(authorizationId);
+  const { data, error } = await call;
+  if (error || !data || !data.redirect_url) {
+    $('askError').textContent = 'Belum berhasil. Coba lagi, atau mulai lagi dari Claude.';
+    $('askError').hidden = false;
+    $('approveButton').disabled = false;
+    $('denyButton').disabled = false;
+    return;
+  }
+  redirectTo(data.redirect_url);
+}
+
+$('approveButton').addEventListener('click', () => answer(true));
+$('denyButton').addEventListener('click', () => answer(false));
+
+$('loginForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  $('loginError').hidden = true;
+  $('loginButton').disabled = true;
+  const { error } = await supabase.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+  $('loginButton').disabled = false;
+  if (error) {
+    $('loginError').textContent = 'Email atau kata sandi belum cocok.';
+    $('loginError').hidden = false;
+    return;
+  }
+  $('password').value = '';
+  show('loading');
+  await loadDetails();
+});
+
+$('googleButton').addEventListener('click', async () => {
+  // comes back to this same address (with the request number), and Auth finishes the sign-in here
+  await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname + '?authorization_id=' + encodeURIComponent(authorizationId) } });
+});
+
+// after the return from Google the session appears; then go on
+supabase.auth.onAuthStateChange((event) => {
+  if (event === 'SIGNED_IN' && authorizationId && $('ask').hidden) loadDetails();
+});
+
+start();
+</script>
+</body>
+</html>
