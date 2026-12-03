@@ -9,6 +9,28 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var src = function (name) { return ASSET + 'assets/minyam/' + name + '.webp'; };
 
+  /* ---------- Claude block: copy buttons and guide dialogs ---------- */
+  document.addEventListener('click', function (e) {
+    var copy = e.target.closest('[data-copy]');
+    if (copy && navigator.clipboard) {
+      navigator.clipboard.writeText(copy.getAttribute('data-copy')).then(function () {
+        var label = copy.getAttribute('data-label') || copy.textContent;
+        copy.setAttribute('data-label', label);
+        copy.textContent = copy.getAttribute('data-done');
+        setTimeout(function () { copy.textContent = label; }, 1600);
+      });
+      return;
+    }
+    var open = e.target.closest('[data-open]');
+    if (open) { var d = document.getElementById(open.getAttribute('data-open')); if (d && d.showModal) d.showModal(); return; }
+    if (e.target.closest('[data-close]')) { e.target.closest('dialog').close(); return; }
+    /* a tap on the dimmed area closes the dialog */
+    if (e.target.tagName === 'DIALOG') {
+      var r = e.target.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close();
+    }
+  });
+
   var T = {
     id: {
       bubbles: ['Hai, Minyam di sini. Ketuk Minyam ya.', 'Minyam ikut mencatat uangmu.', 'Coba kotak "Satu kalimat" di bawah.', 'Catat tiap hari, ya. Minyam temenin.', 'Minyam suka matcha. Kamu?'],

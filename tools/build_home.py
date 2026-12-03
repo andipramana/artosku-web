@@ -15,14 +15,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 ID = dict(
     lang='id', prefix='', other_href='en/', other_label='English', other_lang='en', home='./',
-    title='Artosku | Catat keuangan, datanya di HP-mu',
-    desc='Catat pengeluaran dengan mengetik, bicara, atau foto struk. Catatan tersimpan di HP-mu. Ada Minyam yang menemani. Gratis di Google Play.',
+    title='Artosku | Catat keuangan, offline atau online',
+    desc='Catat pengeluaran dengan mengetik, bicara, atau foto struk. Simpan di HP saja atau online. Ada Minyam yang menemani. Gratis di Google Play.',
     og_title='Artosku: catat keuangan semudah bercerita',
-    og_desc='Catatan keuangan tersimpan di HP-mu. Catat dengan AI semudah bercerita, ditemani Minyam.',
+    og_desc='Simpan catatan di HP saja atau online. Catat dengan AI semudah bercerita, ditemani Minyam.',
     skip='Langsung ke konten',
     nav_how='Cara mencatat', nav_data='Datamu', nav_features='Fitur', nav_minyam='Minyam', nav_plans='Paket', nav_faq='FAQ',
     nav_dl='Unduh',
-    h1='Catatanmu di <span class="nw">HP-mu</span>. Mencatat semudah bercerita.',
+    h1='Mencatat semudah <span class="nw">bercerita</span>.',
     hero_sub='Ketik, bicara, atau foto struk. AI menyiapkan catatannya, kamu yang memutuskan.',
     cta_how='Lihat cara kerjanya',
     play_alt='Dapatkan di Google Play',
@@ -56,14 +56,14 @@ ID = dict(
     ui_save='Simpan',
     data_h='Datamu ada di mana?',
     data_sub='Jawaban jujur, tanpa tanda bintang.',
-    data_phone_h='Di HP-mu',
-    data_phone_1='Catatan dan foto struk tersimpan di HP-mu.',
+    data_phone_h='Mode offline',
+    data_phone_1='Catatan dan foto struk tersimpan di HP-mu saja.',
     data_phone_2='Catat manual dan notifikasi jalan tanpa internet.',
     data_phone_3='Backup ke Google Drive milikmu sendiri, saat kamu mau.',
     data_out_h='Keluar dari HP, hanya kalau kamu pakai',
     data_out_1='AI dan scan mutasi mengirim teks ke penyedia AI, setelah kamu setuju.',
     data_out_2='Wallet bersama disimpan di server supaya bisa dibuka bersama.',
-    data_out_3='Kurs mata uang butuh internet.',
+    data_out_3='Mode online menyimpan catatanmu di server kami. Sambungan Claude mengirim yang dibacanya ke Anthropic.',
     data_bottom='Tanpa iklan. Datamu tidak dijual.',
     data_privacy='Baca Kebijakan Privasi',
     feat_h='Yang ada di dalamnya',
@@ -86,13 +86,13 @@ ID = dict(
     plans_sub='Mulai gratis. Naik paket kalau butuh jatah AI lebih besar.',
     p_free='Free', p_free_p='Catat manual, notifikasi, laporan, anggaran, wallet, dan backup ke Drive. AI dengan jatah harian.',
     p_pro='Pro', p_pro_p='Jatah AI lebih besar untuk yang rutin mencatat dengan AI.',
-    p_max='Max', p_max_p='Jatah AI paling besar, ditambah Mode Bisnis: kasir, stok, nota, dan pre-order.',
+    p_max='Max', p_max_p='Jatah AI paling besar, Mode Bisnis (kasir, stok, nota, pre-order), dan sambungan ke Claude.',
     plans_note='Harga tampil di aplikasi lewat Google Play.',
     faq_h='Pertanyaan umum',
     faqs=[
         ('Apakah Artosku gratis?', 'Bisa dipakai gratis. Ada paket Pro dan Max untuk jatah AI yang lebih besar, dan Mode Bisnis ada di paket Max.'),
         ('Apakah bisa tanpa internet?', 'Catat manual, notifikasi, dan melihat laporan jalan tanpa internet. AI, scan mutasi, wallet bersama, dan kurs mata uang butuh internet.'),
-        ('Data apa yang dikirim ke luar HP?', 'Catatan dan foto struk tetap di HP. Teks yang kamu minta dibaca AI dikirim ke penyedia AI setelah kamu setuju. Wallet bersama disimpan di server. Backup ke Google Drive masuk ke akun Drive-mu sendiri.'),
+        ('Data apa yang dikirim ke luar HP?', 'Di mode offline catatan dan foto struk tetap di HP. Di mode online catatanmu juga disimpan di server kami, tanpa foto struk. Teks yang kamu minta dibaca AI dikirim ke penyedia AI setelah kamu setuju. Wallet bersama disimpan di server. Kalau kamu menyambungkan Claude, yang dibacanya diproses Anthropic. Backup ke Google Drive masuk ke akun Drive-mu sendiri.'),
         ('Apakah ada iklan?', 'Tidak ada iklan, dan datamu tidak dijual.'),
         ('Bagaimana cara memasangnya?', 'Cari Artosku di Google Play, atau pakai tombol unduh di halaman ini.'),
         ('Bisa dipakai di iPhone?', 'Untuk saat ini baru Android.'),
@@ -126,14 +126,14 @@ ID = dict(
 
 EN = dict(
     lang='en', prefix='../', other_href='../', other_label='Bahasa Indonesia', other_lang='id', home='./',
-    title='Artosku | Track your money, data stays on your phone',
-    desc='Log spending by typing, talking, or snapping a receipt. Your records stay on your phone. Minyam keeps you company. Free on Google Play.',
+    title='Artosku | Track your money, offline or online',
+    desc='Log spending by typing, talking, or snapping a receipt. Keep it on your phone or go online. Minyam keeps you company. Free on Google Play.',
     og_title='Artosku: money tracking as easy as telling a story',
-    og_desc='Your finance records stay on your phone. Log with AI as easily as telling a story, with Minyam beside you.',
+    og_desc='Keep your records on your phone or online. Log with AI as easily as telling a story, with Minyam beside you.',
     skip='Skip to content',
     nav_how='How to log', nav_data='Your data', nav_features='Features', nav_minyam='Minyam', nav_plans='Plans', nav_faq='FAQ',
     nav_dl='Get it',
-    h1='Your records on your phone. Logging as easy as telling a story.',
+    h1='Logging as easy as telling a story.',
     hero_sub='Type, talk, or snap a receipt. AI prepares the entry, you decide.',
     cta_how='See how it works',
     play_alt='Get it on Google Play',
@@ -167,14 +167,14 @@ EN = dict(
     ui_save='Save',
     data_h='Where is your data?',
     data_sub='An honest answer, no asterisks.',
-    data_phone_h='On your phone',
-    data_phone_1='Records and receipt photos are stored on your phone.',
+    data_phone_h='Offline mode',
+    data_phone_1='Records and receipt photos are stored on your phone only.',
     data_phone_2='Manual logging and notifications work without internet.',
     data_phone_3='Backup to your own Google Drive, whenever you want.',
     data_out_h='Leaves the phone, only if you use it',
     data_out_1='AI and statement scan send text to an AI provider, after you agree.',
     data_out_2='Shared wallets live on a server so you can open them together.',
-    data_out_3='Currency rates need internet.',
+    data_out_3='Online mode keeps your records on our server. A Claude connection sends what it reads to Anthropic.',
     data_bottom='No ads. Your data is not sold.',
     data_privacy='Read the Privacy Policy',
     feat_h='What is inside',
@@ -197,13 +197,13 @@ EN = dict(
     plans_sub='Start free. Move up when you need a bigger AI allowance.',
     p_free='Free', p_free_p='Manual logging, notifications, reports, budgets, wallets, and Drive backup. AI with a daily allowance.',
     p_pro='Pro', p_pro_p='A bigger AI allowance for those who log with AI regularly.',
-    p_max='Max', p_max_p='The biggest AI allowance, plus Business Mode: cashier, stock, receipts, and pre-orders.',
+    p_max='Max', p_max_p='The biggest AI allowance, Business Mode (cashier, stock, receipts, pre-orders), and the Claude connection.',
     plans_note='Prices show in the app through Google Play.',
     faq_h='Common questions',
     faqs=[
         ('Is Artosku free?', 'You can use it for free. Pro and Max plans give a bigger AI allowance, and Business Mode is in Max.'),
         ('Does it work without internet?', 'Manual logging, notifications, and reports work offline. AI, statement scan, shared wallets, and currency rates need internet.'),
-        ('What leaves my phone?', 'Records and receipt photos stay on the phone. Text you ask AI to read goes to an AI provider after you agree. Shared wallets are stored on a server. A Google Drive backup goes into your own Drive account.'),
+        ('What leaves my phone?', 'In offline mode records and receipt photos stay on the phone. In online mode your records are also kept on our server, without receipt photos. Text you ask AI to read goes to an AI provider after you agree. Shared wallets are stored on a server. If you connect Claude, what it reads is processed by Anthropic. A Google Drive backup goes into your own Drive account.'),
         ('Are there ads?', 'No ads, and your data is not sold.'),
         ('How do I install it?', 'Search for Artosku on Google Play, or use the download button on this page.'),
         ('Is there an iPhone version?', 'Android only for now.'),
@@ -272,7 +272,7 @@ TEMPLATE = r'''<!doctype html>
   <div class="wrap nav__in">
     <a class="nav__brand" href="#top" aria-label="Artosku"><img class="logo--light" src="{{asset}}assets/logo-primer.svg" alt="Artosku" width="110" height="30" /><img class="logo--dark" src="{{asset}}assets/logo-primer-inverted.svg" alt="" width="110" height="30" aria-hidden="true" /></a>
     <nav class="nav__links" aria-label="Menu">
-      <a href="#coba">{{nav_try}}</a><a href="#cara">{{nav_how}}</a><a href="#data">{{nav_data}}</a><a href="#fitur">{{nav_features}}</a><a href="#bisnis">{{nav_biz}}</a><a href="#minyam">{{nav_minyam}}</a><a href="#paket">{{nav_plans}}</a><a href="#faq">{{nav_faq}}</a>
+      <a href="#claude">{{nav_claude}}</a><a href="#coba">{{nav_try}}</a><a href="#cara">{{nav_how}}</a><a href="#data">{{nav_data}}</a><a href="#online">{{nav_online}}</a><a href="#fitur">{{nav_features}}</a><a href="#bisnis">{{nav_biz}}</a><a href="#minyam">{{nav_minyam}}</a><a href="#paket">{{nav_plans}}</a><a href="#faq">{{nav_faq}}</a>
     </nav>
     <div class="nav__end">
       <a class="nav__lang" href="{{other_href}}" hreflang="{{other_lang}}" lang="{{other_lang}}">{{other_label}}</a>
@@ -284,10 +284,27 @@ TEMPLATE = r'''<!doctype html>
 
 <main id="main">
 
+<section class="claude" id="claude">
+  <div class="wrap claude__in">
+    <div class="claude__copy">
+      <span class="badge">{{cl_badge}}</span>
+      <h1>{{cl_h}}</h1>
+      <p class="hero__sub">{{cl_p}}</p>
+      <p class="claude__chipslabel" id="clChips">{{cl_chips}}</p>
+      <div class="gchips" role="group" aria-labelledby="clChips">{{cl_chip_buttons}}</div>
+    </div>
+    <div class="claude__card">
+      <div class="mock__f"><small>{{cl_server}}</small><div><code>{{cl_server_value}}</code><button type="button" class="copy" data-copy="{{cl_server_value}}" data-done="{{cl_copied}}">{{cl_copy}}</button></div></div>
+      <div class="mock__f"><small>{{cl_client}}</small><div><code>{{cl_client_value}}</code><button type="button" class="copy" data-copy="{{cl_client_value}}" data-done="{{cl_copied}}">{{cl_copy}}</button></div></div>
+    </div>
+  </div>
+</section>
+{{cl_modals}}
+
 <section class="hero" id="top">
   <div class="wrap hero__in">
     <div class="hero__copy">
-      <h1>{{h1}}</h1>
+      <h2 class="hero__title">{{h1}}</h2>
       <p class="hero__sub">{{hero_sub}}</p>
       <div class="hero__cta">
         <a class="play" href="https://play.google.com/store/apps/details?id=com.artosku" target="_blank" rel="noopener"><img src="{{asset}}assets/google-play-badge.svg" alt="{{play_alt}}" width="160" height="48" /></a>
@@ -424,6 +441,15 @@ TEMPLATE = r'''<!doctype html>
       </div>
     </div>
     <p class="data__bottom"><b>{{data_bottom}}</b> <a href="{{path_privacy}}">{{data_privacy}}</a></p>
+  </div>
+</section>
+
+<section class="sec" id="online">
+  <div class="wrap">
+    <h2>{{on_h}}</h2>
+    <p class="lead">{{on_sub}}</p>
+    <div class="online">{{on_cards}}</div>
+    <p class="note"><span>{{on_note}} <a href="{{path_privacy}}">{{data_privacy}}</a></span></p>
   </div>
 </section>
 
@@ -623,9 +649,104 @@ def fill_all(t):
     t['all_groups'] = ''.join(out)
 
 
+# Claude (MCP) on top and the online mode (Task 185). The two connection values are public: the app shows them as well.
+CLAUDE_SERVER = 'https://artosku-mcp.vercel.app/mcp'
+CLAUDE_CLIENT = 'c00704ce-b70d-46b8-b405-07a21cffc4c7'
+
+CLAUDE_TEXT = {
+    'id': dict(
+        nav_claude='Claude', nav_online='Mode online',
+        cl_badge='Paket Max',
+        cl_h='Tanya dan catat keuanganmu dari Claude.',
+        cl_p='Sambungkan Claude ke akun Artosku-mu. Claude membaca catatanmu dan mencatat atas permintaanmu. Perubahan penting baru jalan sesudah kamu setuju.',
+        cl_server='Alamat server', cl_client='Client ID', cl_copy='Salin', cl_copied='Tersalin', cl_chips='Panduan',
+        ch_how='Cara menyambungkan', ch_max='Khusus Max', ch_safe='Data aman?', ch_can='Apa yang bisa dilakukan', cl_close='Tutup',
+        how1_h='Siapkan akun', how1_p='Di Artosku, pakai mode online (Lainnya, Sinkronisasi) dengan paket Max.',
+        how2_h='Tambah konektor di Claude', how2_p='Di claude.ai buka Pengaturan, Konektor, lalu Tambah konektor khusus. Isi seperti ini:',
+        how3_h='Izinkan', how3_p='Ketuk Tambah, masuk dengan akun Artosku yang sama, lalu ketuk Izinkan. Sesudah itu Claude di HP juga bisa memakainya.',
+        f_name='Nama', f_server='Remote MCP server URL', f_client='OAuth Client ID', f_secret='OAuth Client Secret', f_empty='dikosongkan',
+        max_h='Sambungan Claude ada di paket Max', max_1='Akunmu harus online dan berpaket Max.', max_2='Akun offline atau paket lain ditolak oleh server.', max_3='Paket dipilih di aplikasi lewat Google Play.',
+        safe_h='Datamu saat Claude tersambung', safe_1='Claude tidak punya akses sebelum kamu masuk dan mengetuk Izinkan.', safe_2='Yang Claude baca masuk ke percakapanmu di Claude dan diproses oleh Anthropic.', safe_3='Aplikasi mencatat apa yang dibaca dan diubah di Aktivitas Claude.', safe_4='Putuskan kapan saja di Artosku, Lainnya, Sambungkan ke Claude. Aksesnya langsung berhenti.', safe_5='Di wallet bersama, satu anggota yang mematikan Izinkan Claude membuat Claude nonaktif di wallet itu untuk semua.',
+        can_h='Yang bisa diminta', can_1='Saldo, transaksi, anggaran, laporan, utang, cicilan, target tabungan, dan daftar belanja.', can_2='Mencatat pemasukan, pengeluaran, dan transfer, satu atau banyak sekaligus.', can_3='Mode Bisnis: membaca usahamu, mencatat penjualan, belanja, dan pembayaran nota.', can_4='Wallet bersama: membaca dan mencatat, selama semua anggota mengizinkan.', can_5='Mengubah atau menghapus hanya sesudah kamu setuju.',
+        can_ex='Contoh: "Pengeluaran makanku bulan ini berapa?"',
+        on_h='Mode online, kalau kamu mau', on_sub='Offline atau online, kamu yang pilih dan bisa pindah kapan saja.',
+        on_what_h='Apa itu', on_what_p='Catatanmu juga disimpan di server kami, jadi bisa dipakai di beberapa HP dengan akun yang sama.',
+        on_enc_h='Terenkripsi di server', on_enc_p='Isinya dikirim lewat koneksi terenkripsi dan disimpan terenkripsi. Belum enkripsi ujung ke ujung: sistem kami memegang kuncinya.',
+        on_move_h='Bolak-balik', on_move_p='Pindah ke offline kapan saja. HP yang memindahkan menyimpan datanya, HP lain di akun itu dibersihkan.',
+        on_hold_h='Salinan ditahan sebentar', on_hold_p='Sesudah pindah ke offline, salinan di server ditahan 7 hari lalu dihapus, atau kamu hapus saat itu juga.',
+        on_reset_h='Atur ulang data', on_reset_p='Di akun online, ini mengosongkan data di HP, di server, dan di HP lain. Masih bisa dibatalkan selama 7 hari.',
+        on_del_h='Hapus akun', on_del_p='Menghapus akun ikut menghapus data online-mu.',
+        on_note='Foto struk tidak ikut ke server.',
+    ),
+    'en': dict(
+        nav_claude='Claude', nav_online='Online mode',
+        cl_badge='Max plan',
+        cl_h='Ask about and record your money from Claude.',
+        cl_p='Connect Claude to your Artosku account. Claude reads your records and writes them when you ask. Changes that matter only run after you agree.',
+        cl_server='Server address', cl_client='Client ID', cl_copy='Copy', cl_copied='Copied', cl_chips='Guides',
+        ch_how='How to connect', ch_max='Max only', ch_safe='Is my data safe?', ch_can='What it can do', cl_close='Close',
+        how1_h='Get the account ready', how1_p='In Artosku, use online mode (More, Sync) on the Max plan.',
+        how2_h='Add a connector in Claude', how2_p='On claude.ai open Settings, Connectors, then Add custom connector. Fill it in like this:',
+        how3_h='Allow', how3_p='Tap Add, sign in with the same Artosku account, then tap Allow. After that Claude on your phone can use it too.',
+        f_name='Name', f_server='Remote MCP server URL', f_client='OAuth Client ID', f_secret='OAuth Client Secret', f_empty='leave empty',
+        max_h='The Claude connection is part of Max', max_1='Your account has to be online and on the Max plan.', max_2='Offline accounts and other plans are refused by the server.', max_3='Plans are chosen in the app through Google Play.',
+        safe_h='Your data while Claude is connected', safe_1='Claude has no access until you sign in and tap Allow.', safe_2='What Claude reads goes into your conversation in Claude and is processed by Anthropic.', safe_3='The app records what was read and changed under Claude activity.', safe_4='Disconnect at any time in Artosku, More, Connect to Claude. Access stops at once.', safe_5='In a shared wallet, one member turning off Allow Claude turns Claude off in that wallet for everyone.',
+        can_h='What you can ask for', can_1='Balances, transactions, budgets, reports, debts, instalments, savings goals and shopping lists.', can_2='Record income, expenses and transfers, one or many at once.', can_3='Business mode: read your business, record sales, purchases and nota payments.', can_4='Shared wallets: read and record, as long as every member allows it.', can_5='Edits and deletions only after you agree.',
+        can_ex='Example: "How much did I spend on food this month?"',
+        on_h='Online mode, if you want it', on_sub='Offline or online, you choose and can switch at any time.',
+        on_what_h='What it is', on_what_p='Your records are also kept on our server, so several phones on the same account can use them.',
+        on_enc_h='Encrypted on the server', on_enc_p='The contents travel over an encrypted connection and are stored encrypted. This is not end to end encryption: our system holds the keys.',
+        on_move_h='Back and forth', on_move_p='Switch to offline at any time. The phone that switches keeps the data, other phones on the account are cleared.',
+        on_hold_h='A copy is held briefly', on_hold_p='After switching to offline, the server copy is held for 7 days and then deleted, or you delete it right away.',
+        on_reset_h='Reset data', on_reset_p='On an online account this empties the data on the phone, on the server and on other phones. It can be undone for 7 days.',
+        on_del_h='Delete account', on_del_p='Deleting your account deletes your online data too.',
+        on_note='Receipt photos do not go to the server.',
+    ),
+}
+
+
+def claude_blocks(t):
+    c = CLAUDE_TEXT[t['lang']]
+    t.update(c)
+    t['cl_server_value'] = CLAUDE_SERVER
+    t['cl_client_value'] = CLAUDE_CLIENT
+
+    def items(keys):
+        return ''.join(f'<li><i class="ph ph-check-circle" aria-hidden="true"></i><span>{esc(c[k])}</span></li>' for k in keys)
+
+    def field(label, value, empty=False):
+        if empty:
+            return f'<div class="mock__f"><small>{esc(label)}</small><em>{esc(value)}</em></div>'
+        return (f'<div class="mock__f"><small>{esc(label)}</small><div><code>{esc(value)}</code>'
+                f'<button type="button" class="copy" data-copy="{esc(value)}" data-done="{esc(c["cl_copied"])}">{esc(c["cl_copy"])}</button></div></div>')
+
+    how = (f'<ol class="steps"><li><h4>{esc(c["how1_h"])}</h4><p>{esc(c["how1_p"])}</p></li>'
+           f'<li><h4>{esc(c["how2_h"])}</h4><p>{esc(c["how2_p"])}</p><div class="mock">'
+           + field(c['f_name'], 'Artosku') + field(c['f_server'], CLAUDE_SERVER) + field(c['f_client'], CLAUDE_CLIENT) + field(c['f_secret'], c['f_empty'], True)
+           + f'</div></li><li><h4>{esc(c["how3_h"])}</h4><p>{esc(c["how3_p"])}</p></li></ol>')
+    modals = [
+        ('how', 'plugs-connected', c['ch_how'], c['ch_how'], how),
+        ('max', 'crown-simple', c['ch_max'], c['max_h'], f'<ul class="ticks">{items(("max_1", "max_2", "max_3"))}</ul>'),
+        ('safe', 'shield-check', c['ch_safe'], c['safe_h'], f'<ul class="ticks">{items(("safe_1", "safe_2", "safe_3", "safe_4", "safe_5"))}</ul>'),
+        ('can', 'chat-circle-dots', c['ch_can'], c['can_h'], f'<ul class="ticks">{items(("can_1", "can_2", "can_3", "can_4", "can_5"))}</ul><p class="say">{esc(c["can_ex"])}</p>'),
+    ]
+    t['cl_chip_buttons'] = ''.join(
+        f'<button type="button" class="gchip" data-open="m-{k}" aria-haspopup="dialog"><i class="ph ph-{icon}" aria-hidden="true"></i>{esc(chip)}</button>'
+        for k, icon, chip, _, _ in modals)
+    t['cl_modals'] = ''.join(
+        f'<dialog class="modal" id="m-{k}" aria-labelledby="m-{k}-h"><div class="modal__head"><h3 id="m-{k}-h">{esc(title)}</h3>'
+        f'<button type="button" class="modal__x" data-close aria-label="{esc(c["cl_close"])}"><i class="ph ph-x" aria-hidden="true"></i></button></div>{body}</dialog>'
+        for k, _, _, title, body in modals)
+    cards = [('what', 'devices'), ('enc', 'lock-key'), ('move', 'arrows-left-right'), ('hold', 'clock-countdown'), ('reset', 'arrow-counter-clockwise'), ('del', 'trash')]
+    t['on_cards'] = ''.join(
+        f'<article class="plan"><i class="ph ph-{icon}" aria-hidden="true"></i><h3>{esc(c["on_" + k + "_h"])}</h3><p>{esc(c["on_" + k + "_p"])}</p></article>'
+        for k, icon in cards)
+
+
 def build(t):
     t = dict(t)
     t.update(EXTRA[t['lang']])
+    claude_blocks(t)
     t['faq_items'] = ''.join(
         f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in t['faqs'])
 
