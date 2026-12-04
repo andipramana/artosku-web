@@ -171,7 +171,7 @@
         <p class="tut-intro">Read a bank statement PDF into a list of transactions you can check and save.</p>
         <ol>
           <li>Open Transactions, tap the ⋮ menu › Import statement.</li>
-          <li>Pick the wallet the statement belongs to.</li>
+          <li>Pick the wallet the statement belongs to (every active wallet is listed, not only banks). For a shared wallet, also pick the member.</li>
           <li>Pick the PDF or CSV statement file from the bank, then tap Process File.</li>
           <li>Check the list on the Statement Review page (category, date, amount), then Save All.</li>
         </ol>
@@ -228,7 +228,7 @@
 
     <section class="tut-group" id="g-wallet" aria-labelledby="h-g-wallet">
       <h2 id="h-g-wallet">Wallets, categories &amp; merchants</h2>
-      <article class="tut-card" id="wallet" data-title="Wallets" data-keywords="wallet dompet saldo rekening bank ewallet e-wallet kas transfer balance account akun bank tambah rekening limit kurs saldo awal arsip urutkan kartu kredit">
+      <article class="tut-card" id="wallet" data-title="Wallets" data-keywords="wallet dompet saldo rekening bank ewallet e-wallet kas transfer balance account periode wallet bulan lalu wallet transaksi wallet bulan lalu wallet period wallet last month akun bank tambah rekening limit kurs saldo awal arsip urutkan kartu kredit">
         <h3>Wallets</h3>
         <p class="tut-intro">Manage cash, bank accounts and e-wallets and their balances. Move money between wallets.</p>
         <ol>
@@ -300,7 +300,7 @@
         <p class="tut-intro">Set a spending limit per category each month and see what is left.</p>
         <ol>
           <li>Open More › Budget.</li>
-          <li>Tap add, pick a category, pick the Period (Daily, Weekly or Monthly) and enter the limit.</li>
+          <li>Tap add, optionally fill in Budget name, pick one category or more, pick the Period (Daily, Weekly or Monthly) and enter the limit.</li>
           <li>Artosku tells you when spending gets close to or passes the limit.</li>
           <li>Want to change the period (e.g. monthly to weekly)? Tap the budget, pick Daily, Weekly or Monthly while editing, then Save and Change. The old budget is replaced; other months or weeks are not touched.</li>
         </ol>
@@ -339,14 +339,15 @@
           <li>It applies to both the Daily and the Weekly view. The number shows in the allowance formula as &quot;{n} transactions left out&quot;.</li>
         </ol>
       </article>
-      <article class="tut-card" id="berulang" data-title="Recurring transactions" data-keywords="berulang rutin tagihan langganan bulanan otomatis recurring subscription bill sewa harian mingguan tahunan weekly monthly yearly daily frekuensi tiap minggu tiap bulan tiap tahun setiap bulan tagihan rutin bayar rutin pengingat tagihan">
+      <article class="tut-card" id="berulang" data-title="Recurring transactions" data-keywords="berulang rutin tagihan langganan bulanan otomatis recurring subscription bill sewa transfer berulang transfer rutin transfer otomatis kirim berulang kirim rutin kirim otomatis recurring transfer automatic transfer standing order antar pocket otomatis harian mingguan tahunan weekly monthly yearly daily frekuensi tiap minggu tiap bulan tiap tahun setiap bulan tagihan rutin bayar rutin pengingat tagihan">
         <h3>Recurring transactions</h3>
-        <p class="tut-intro">Regular bills and subscriptions are recorded on their date, with reminders.</p>
+        <p class="tut-intro">Regular bills, subscriptions and income are recorded on their date, with reminders. A recurring Transfer works too: between wallets, between pockets, or a send to an Artosku contact.</p>
         <ol>
           <li>Open More › Recurring Transactions, then tap Add recurring transaction.</li>
-          <li>Pick Expense or Income (a transfer type is not available here), fill in the Amount, the wallet (down to its pocket), the Category and the Note.</li>
+          <li>Pick Expense, Income or Transfer. For Expense and Income, fill in the Amount, the wallet (down to its pocket), the Category and the Note.</li>
+          <li>For Transfer, fill in the Amount and pick From and To: a wallet or pocket (between wallets or between pockets), or an Artosku contact (a send, which needs an expense Category). The source and the destination cannot be the same.</li>
           <li>Pick the Frequency: Daily, Weekly, Monthly or Yearly, then Start from the date and Remind how many days before.</li>
-          <li>Save. Artosku records it automatically around 00:00 each time it falls due, or when you open Artosku, and reminds you. The note is dated the day it was due.</li>
+          <li>Save. Artosku records it automatically around 00:00 each time it falls due, or when you open Artosku, and reminds you. The note is dated the day it was due. A send to a contact that fails (offline, the contact is gone, refused) waits and is tried again whenever Artosku opens; its status is in History.</li>
         </ol>
       </article>
       <article class="tut-card" id="periode_laporan" data-title="Report period (payday)" data-keywords="periode gajian tanggal cutoff awal bulan payday period bulan ini tanggal gajian report period">
@@ -437,12 +438,13 @@
           <li>Tap Finish shopping, then choose Record as 1 transaction or Scan receipt.</li>
         </ol>
       </article>
-      <article class="tut-card" id="pemakaian_barang" data-title="Item usage" data-keywords="pemakaian habis terbuang stok rumah usage used up waste pantry barang habis item usage dibuang mubazir habis dipakai">
+      <article class="tut-card" id="pemakaian_barang" data-title="Item usage" data-keywords="pemakaian habis terbuang stok rumah tanggal beli usage used up waste pantry purchase date barang habis item usage dibuang mubazir habis dipakai">
         <h3>Item usage</h3>
         <p class="tut-intro">Record items used up or thrown away to see how fast your shopping is used.</p>
         <ol>
           <li>Open More › Item usage.</li>
           <li>Search or add an item, then tap it to record Used up. Pick Wasted or Given away when it was not used up.</li>
+          <li>To see how many days an item lasted after you bought it, long-press the item, or swipe its note and tap Edit, and fill in Purchase date (optional). The purchase date cannot be after the date it ran out.</li>
           <li>See Summary for which items run out fast and how much was wasted this month.</li>
         </ol>
       </article>
@@ -480,6 +482,8 @@
           <li>Open More › Shared Wallet, then tap Create Shared Wallet.</li>
           <li>Pick the wallet to share and name it, then Make Shared Wallet.</li>
           <li>Invite your contacts from the wallet page. Members see the balance and transactions, the notes stay on each phone.</li>
+          <li>Members on the Max plan can use Claude to read and record in a shared wallet. Each member has an Allow Claude switch on the wallet page; if one member turns it off, Claude is off in that wallet for everyone.</li>
+          <li>A shared wallet holds a limited number of notes. A warning appears on the wallet page when it is nearly full; once full you can leave without uploading the pending notes.</li>
         </ol>
       </article>
       <article class="tut-card" id="undang_anggota" data-title="Invite people to a Shared Wallet" data-keywords="undang ajak anggota gabung invite member join keluarga undang anggota undang teman gabung wallet bersama ajak anggota">
@@ -518,11 +522,11 @@
         <h3>Google Drive backup</h3>
         <p class="tut-intro">Your data stays on your phone and can be backed up to Google Drive for a new phone.</p>
         <ol>
-          <li>Open More › Google Drive Backup, then tap Connect and pick the Google account. The link is remembered: signing out and back in to the same account does not need connecting again.</li>
-          <li>Tap Back up now (or turn on Automatic backup) and pick the slot. Every profile is included: Personal and business. The Backup button on Home is always for backing up, never for restoring.</li>
+          <li>Open More › Google Drive Backup, then tap Connect and pick the Google account (the link is remembered). Tap Back up now (or turn on Automatic backup) and pick the slot. Every profile is included: Personal and business. The Backup button on Home is always for backing up, never for restoring.</li>
           <li>To restore, tap Restore data (the screen is red), pick the backup, read the comparison of the backup and the data on the phone (including how many transactions would be lost), then tap Continue restoring. Want a backup first? Tap Back up first.</li>
           <li>Last confirmation: type PULIHKAN, leave Save a copy of the current data first ticked, then tap Restore now. The data on the phone is replaced completely, not merged. After Connect, a restore is only offered right away on a phone that is still empty (a new phone).</li>
           <li>Restored by mistake? On Home there is a Data restored card: tap Undo restore then Revert (it is also in More › Google Drive Backup). It works for up to 7 days. Transactions recorded after the restore are lost too.</li>
+          <li>Online account: a restore replaces the data on the server and on every phone using this account, nothing is merged. If the backup holds more records than your plan allows, the restore is refused with a message and nothing changes. Without a signal the restore still works on the phone and is sent to the server as soon as there is one.</li>
         </ol>
       </article>
       <article class="tut-card" id="backup_otomatis" data-title="Automatic backup to Google Drive" data-keywords="backup otomatis auto backup automatic backup hubungkan drive putuskan drive ganti akun drive akun google drive restore pulihkan data batalkan pemulihan kembalikan data lama undo restore slot backup backup sekarang ganti hp pindah hp hp baru new phone restore backup restore my backup restore on a new phone disconnect drive connect drive">
@@ -543,6 +547,7 @@
           <li>Open More › Excel Export &amp; Import.</li>
           <li>Tap Back up now to make the Excel file. It holds only the profile in use (Personal or one business).</li>
           <li>To restore, tap Restore and pick the file. You are told how many transactions would be lost, then you have to type PULIHKAN. Only the data of the profile in use is replaced, and a copy of the data before is kept for 7 days (Undo restore on Home).</li>
+          <li>Online account: a restore also replaces that profile on the server and on every phone. If the account would go over your plan, the restore is refused and nothing changes.</li>
         </ol>
       </article>
       <article class="tut-card" id="backup_excel_otomatis" data-title="Automatic Excel backup to the Download folder" data-keywords="backup excel otomatis excel otomatis folder download simpan excel excel harian excel mingguan excel bulanan auto excel excel backup schedule download folder backup excel otomatis ke folder download excel ke folder download simpan excel ke folder download otomatis ke folder download">
@@ -631,6 +636,65 @@
 
     <section class="tut-group" id="g-pengaturan" aria-labelledby="h-g-pengaturan">
       <h2 id="h-g-pengaturan">Settings &amp; account</h2>
+      <article class="tut-card" id="laporan_per_induk" data-title="Report categories by parent" data-keywords="induk parent sub kategori subkategori gabung total per kategori per induk rinci group subcategory">
+        <h3>Report categories by parent</h3>
+        <p class="tut-intro">Add subcategories up into their parent on the Reports Category card, then tap a parent to see its subs and transactions.</p>
+        <ol>
+          <li>Open the Reports tab and find the Category card.</li>
+          <li>Tap By parent under the card title (Detailed shows every sub on its own).</li>
+          <li>Tap a parent to see its subs and transactions; tap the All, sub, or Directly in parent chips to filter.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="berulang_lewati" data-title="Skip days or dates on a recurring transaction" data-keywords="lewati skip kecuali libur akhir pekan hari tertentu weekend tanpa sabtu tanpa minggu hari kerja weekday except exclude">
+        <h3>Skip days or dates on a recurring transaction</h3>
+        <p class="tut-intro">A daily recurring transaction can skip chosen weekdays (e.g. Saturday and Sunday), and any frequency can skip chosen dates. A skipped run is not recorded and not moved to another day.</p>
+        <ol>
+          <li>Open More › Recurring Transactions, then tap Add recurring transaction (or edit an existing one).</li>
+          <li>Open the Skip section. For a Daily frequency, tap the weekdays to skip (e.g. Sat and Sun). At most 6 days.</li>
+          <li>Tap Add date to skip a specific date (e.g. 25 Dec); this works for every frequency.</li>
+          <li>Save. A run that falls on that day or date is not recorded and not moved to another day. The history shows it as Skipped.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="sembunyi_transaksi" data-title="Hide a transaction" data-keywords="sembunyikan sembunyi rahasia privasi hide hidden sedekah disembunyikan private tersembunyi">
+        <h3>Hide a transaction</h3>
+        <p class="tut-intro">A transaction you do not want seen (e.g. a donation) can be hidden: the lists show only Hidden and a masked amount, with no category or note. It still counts in balances and reports.</p>
+        <ol>
+          <li>When you record or edit a transaction, turn on Hide this transaction. In Record with AI you can also end the sentence with &quot;..., hide&quot;.</li>
+          <li>Or open the transaction in the list and tap Hide transaction.</li>
+          <li>The list shows only Hidden and a masked amount. It still counts in balances and reports.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="tampil_tersembunyi" data-title="Show hidden transactions" data-keywords="tampilkan transaksi tersembunyi lihat tersembunyi ikon mata show hidden unhide tersembunyi">
+        <h3>Show hidden transactions</h3>
+        <p class="tut-intro">The eye icon on the Transactions list opens every hidden transaction until you close it again or Artosku goes to the background. With the app lock on, it asks for your PIN or fingerprint first.</p>
+        <ol>
+          <li>Open Transactions, then tap the eye icon at the top.</li>
+          <li>If the app lock is on, enter your PIN or use your fingerprint.</li>
+          <li>Hidden transactions stay open until you tap the eye icon again or Artosku goes to the background.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="sinkronisasi" data-title="Sync" data-keywords="sinkron sinkronisasi sync online offline mode online mode offline aktifkan online go online pindah ke online pindah ke offline balik offline hapus dari server beberapa hp dua hp banyak hp multi device sinkronkan sekarang belum terkirim antrean terakhir sinkron data di server synced several phones two phones">
+        <h3>Sync</h3>
+        <p class="tut-intro">See whether your account is online (data synced to the server and usable on several phones) or offline (data only on this phone), when it last synced, and how many changes are not sent yet.</p>
+        <ol>
+          <li>Open More › Sync. At the top it says Online (data is kept on the server and follows you to every phone signed in with this account) or Offline (data is only on this phone).</li>
+          <li>Online account: see Last synced, Waiting to be sent, and N of the online record limit of your plan. Changes made without a signal wait on the phone and are sent by themselves. Tap Sync now to send and fetch right away.</li>
+          <li>When the online storage is full, new records stay safe on the phone and are sent by themselves once there is room (delete records you do not use, or upgrade). What is already there can still be read, changed and deleted. If you see Update Artosku to keep syncing, open Google Play and update the app; your changes wait and are not lost.</li>
+          <li>The Move to online or Move to offline button (when it shows) switches modes. Moving to online is refused first when your data is more than the plan allows. Moving to offline only works when no change is waiting, and the copy on the server is held for 7 days and then deleted (or tap Delete from the server now). Before moving to online there is a consent tick with a link to the Privacy Policy; the Claude page asks for it once.</li>
+          <li>The Refused by the server row can be tapped: Try again or Discard. Reset Account on an online account also deletes the data on the server and on other phones; the copy is kept for 7 days, and on this page you tap Bring back data if you regret it.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="sambung_claude" data-title="Connect to Claude" data-keywords="claude sambungkan claude hubungkan claude konektor connector mcp tanya claude catat dari claude aktivitas claude putus claude connect claude claude connector">
+        <h3>Connect to Claude</h3>
+        <p class="tut-intro">Connect Claude to your account so you can ask about your finances and have things recorded from Claude: transactions, budgets, savings, debts, assets, pockets and money moves between profiles, in Personal and in Business Mode (writing to a business needs the Max plan). In a business Claude can also read products and stock, sales, purchases, receivables, profit and loss, the product report, the daily recap and pre-orders, record sales (one or several notas), purchases and payments on unpaid notas, change or delete notas and purchases, handle pre-orders (take, deposit, change, finish, cancel), add stock without a payment and close the cash drawer, always showing a preview first. Claude can also read and record in shared wallets, unless a member has turned off Allow Claude. The connection is for the Max plan; Pro gets it only during a promo. There is a server address and Client ID to copy, a disconnect button, and a list of what Claude did.</p>
+        <ol>
+          <li>Open More › Connect to Claude, or tap Connect to Claude in the banner on Home (it shows when the feature is open for your account). The account has to be online first and on Max (Pro only during a promo); from the banner, an offline account is taken through the move online and then on to the Claude page.</li>
+          <li>On claude.ai (browser or the Claude app on a computer) open Settings › Connectors › Add custom connector. Enter Name: Artosku, and Remote MCP server URL: copy the Server address from Artosku.</li>
+          <li>Open Advanced settings: paste the Client ID into OAuth Client ID, and leave OAuth Client Secret empty. The chip How to fill it in Claude on the banner shows all these values with a Copy button.</li>
+          <li>Tap Add, sign in with the same Artosku account, then tap Allow. After that Claude on your phone can use it too.</li>
+          <li>The Connect to Claude page has numbered fields with Copy buttons and an Open claude.ai button. Once connected it shows example questions to copy, the last three activities, and Disconnect on the top card. The Home banner closes with its x and comes back through Arrange Home.</li>
+        </ol>
+      </article>
       <article class="tut-card" id="kunci_pin" data-title="App lock (PIN &amp; biometrics)" data-keywords="pin kunci biometrik sidik jari wajah aman privasi lock fingerprint face security password kunci aplikasi app lock keamanan ubah pin ganti pin lupa pin">
         <h3>App lock (PIN &amp; biometrics)</h3>
         <p class="tut-intro">Lock Artosku with a PIN, fingerprint or face so nobody else opens your records.</p>
@@ -704,6 +768,97 @@
           <li>Pick an amount and pay through Google Play.</li>
         </ol>
       </article>
+      <article class="tut-card" id="ubah_nama_pocket" data-title="Rename a pocket" data-keywords="ganti nama ubah nama rename poket kantong ubah nama pocket ganti nama pocket rename pocket ganti nama kantong ubah nama kantong nama pocket salah">
+        <h3>Rename a pocket</h3>
+        <p class="tut-intro">Change the name of a pocket any time. The money in it stays as it is.</p>
+        <ol>
+          <li>Open More › Wallet, tap the wallet, then open Pocket.</li>
+          <li>Tap the ⋮ menu on the pocket you want to change, then pick Rename.</li>
+          <li>Type the new Pocket name, then tap Save. The money in the pocket stays the same.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="ganti_logo_wallet" data-title="Change a wallet logo" data-keywords="logo ganti logo gambar wallet ikon wallet krom logo wallet logo sendiri ganti gambar wallet change wallet logo custom logo wallet icon">
+        <h3>Change a wallet logo</h3>
+        <p class="tut-intro">Put your own logo on a wallet: from the gallery, or find it by company name. It stays on your phone and goes with the Drive backup.</p>
+        <ol>
+          <li>Open More › Wallet, tap the wallet, then tap Edit.</li>
+          <li>Tap the logo next to the Wallet name. In the Wallet logo sheet pick Pick from gallery, or type a company name under Find a logo and tap Use this logo.</li>
+          <li>Tap Save. The logo stays on your phone and goes with the Drive backup. To go back, open the sheet again and tap Use the built-in logo or Remove my logo.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="sakelar_mingguan" data-title="Show weekly" data-keywords="mingguan sembunyikan mingguan tab harian mingguan tampilkan mingguan harian saja hide weekly weekly tab show weekly">
+        <h3>Show weekly</h3>
+        <p class="tut-intro">Turn Show weekly off if you only use the daily allowance. The Daily and Weekly tab on the allowance slide goes away.</p>
+        <ol>
+          <li>On Home, open the Allowance slide and tap the allowance name above it to open the menu.</li>
+          <li>Turn off the Show weekly switch. The Daily and Weekly tab on the slide goes away and the SHOW PER part of the menu is hidden. The slide always shows the daily allowance.</li>
+          <li>Turn it on again any time. The Daily or Weekly choice of your allowance comes back as it was.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="icon_pocket" data-title="Pocket icon" data-keywords="icon pocket gambar pocket logo pocket ganti icon pocket ikon pocket foto pocket pocket icon pocket picture">
+        <h3>Pocket icon</h3>
+        <p class="tut-intro">Give a pocket a built-in icon or your own picture from the gallery. In a shared wallet every member sees it.</p>
+        <ol>
+          <li>Open More › Wallet, tap the wallet, then open Pocket.</li>
+          <li>Tap the ⋮ menu on the pocket you want to change and pick Change icon.</li>
+          <li>Pick Pick from gallery and crop the picture, or pick a built-in icon. To go back, open it again and tap Back to default. In a shared wallet every member sees the icon.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="draf_form" data-title="Saved form entry" data-keywords="isian hilang draf lanjutkan isian form tertutup belum disimpan draft lost entry unsaved form continue entry isian terakhir">
+        <h3>Saved form entry</h3>
+        <p class="tut-intro">If the add transaction form closes before you save, what you typed is not lost. Open it again and continue from your last entry.</p>
+        <ol>
+          <li>Fill in the Add Transaction form (Expense, Income or Transfer), then close it without saving: tap outside the form, swipe down, or press back.</li>
+          <li>Open it again with the + button for manual entry. The last form and mode (1 item or 1 receipt) open with what you typed, with Continue your last entry shown above it.</li>
+          <li>Tap Clear to throw that entry away. It goes by itself after a successful save or after 7 days. Only one entry is kept: the form and mode you filled in last.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="wallet_default_ai" data-title="AI default wallet" data-keywords="wallet default default ai bintang wallet wallet otomatis wallet utama default wallet ai default wallet star wallet wallet utama ai">
+        <h3>AI default wallet</h3>
+        <p class="tut-intro">Pick one wallet that Quick add AI and the AI chat use when you name none. With no pick, your most used wallet is used.</p>
+        <ol>
+          <li>Open More › Wallet, then tap the wallet you want as the default.</li>
+          <li>Tap the ⋮ menu at the top right and pick Make AI default wallet. The wallet gets a star in the wallet list and in the wallet pickers.</li>
+          <li>From then on Quick add AI and the AI chat use that wallet when you name none. To remove it, open the ⋮ menu again and pick Remove from AI default. Only one wallet can be the default, a new pick replaces the old one.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="tab_header" data-title="Header tabs" data-keywords="tab header tab di header tab jatah harian tab total saldo tab total aset sembunyikan tab urutan tab slide beranda header tabs hide tab">
+        <h3>Header tabs</h3>
+        <p class="tut-intro">Hide or reorder the tabs in the green part of Home: Daily allowance, this month, Total balance, Total assets and Widget.</p>
+        <ol>
+          <li>Open More › Arrange Home. The first part is Header tabs.</li>
+          <li>Hold and drag the handle on the left to reorder the tabs. The first tab that shows is the one open when Home opens.</li>
+          <li>Turn a switch off to hide a tab. At least one tab must stay. Tap Restore defaults to bring everything back.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="tombol_pintasan" data-title="Shortcut buttons" data-keywords="pintasan shortcut tombol atas sembunyikan tombol urutan tombol header beranda tombol pintasan pintasan beranda hide shortcut shortcut buttons reorder buttons">
+        <h3>Shortcut buttons</h3>
+        <p class="tut-intro">Hide or reorder the shortcut buttons in the green part of Home (Record AI, Ask AI, Scan, Backup, Contacts, Send).</p>
+        <ol>
+          <li>Open More › Arrange Home. The first part is Shortcut buttons at the top.</li>
+          <li>Hold and drag the handle on the left to reorder the buttons.</li>
+          <li>Turn a switch off to hide a button. At least one button must stay. Tap Restore defaults to bring everything back.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="jam_transaksi" data-title="Set the time of a transaction" data-keywords="jam waktu pukul jam berapa atur jam time clock what time hour jam transaksi pukul berapa waktu transaksi transaction time set the time">
+        <h3>Set the time of a transaction</h3>
+        <p class="tut-intro">Besides the date, a transaction can have a time. In the list, the transactions of one day follow that time.</p>
+        <ol>
+          <li>When you record or edit a transaction, tap Time next to Date.</li>
+          <li>Pick Now, Morning, Noon, Afternoon or Evening, or turn the hour and minute wheels, then tap Save.</li>
+          <li>Tap the x beside the time to remove it again. A transaction without a time uses the time it was recorded.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="ubah_kirim_minta" data-title="Change a sent or requested amount" data-keywords="ubah edit ganti nominal salah kirim revisi ubah kiriman ubah permintaan change wrong amount fix amount ganti nominal kiriman edit kiriman revisi kiriman change a transfer wrong amount sent fix a request">
+        <h3>Change a sent or requested amount</h3>
+        <p class="tut-intro">Wrong amount or note? The sender can change a transfer (even one already accepted), the requester can change a request nobody answered yet. The other person is told.</p>
+        <ol>
+          <li>Open More › Send to each other, then tap the transfer or request to change.</li>
+          <li>Tap Change (only for the sender, or the requester while the request is unanswered).</li>
+          <li>Change the amount, the note, the source wallet, the date or the time, then tap Save changes. Hide only applies on your phone.</li>
+          <li>If the transfer was already accepted, the amount and note on the receiver&#x27;s phone change too and they are told. The change history shows in the detail.</li>
+        </ol>
+      </article>
       <article class="tut-card" id="ganti_akun" data-title="Switch account" data-keywords="ganti akun pindah akun tambah akun akun lain banyak akun switch account multi account another account multi akun">
         <h3>Switch account</h3>
         <p class="tut-intro">Switch between the accounts saved on this phone without signing in again.</p>
@@ -719,6 +874,56 @@
         <ol>
           <li>Open More › Privacy Policy to read how your data is protected.</li>
           <li>The Terms and Conditions are in the same menu, under Help &amp; Info.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="anggaran_ganti_nama" data-title="Rename a budget" data-keywords="ganti nama anggaran rename anggaran ubah nama anggaran nama anggaran nama sendiri anggaran kasih nama anggaran beri nama anggaran anggaran tanpa nama kategori nama kartu anggaran rename budget rename a budget budget name name a budget change budget name custom budget name">
+        <h3>Rename a budget</h3>
+        <p class="tut-intro">Give a budget a name of your own (e.g. &quot;Food for the month&quot;). The card, the summary on Home, the warnings, the Compare table and the AI chat use that name. Left empty, it goes back to the name of its category.</p>
+        <ol>
+          <li>Open More › Budget, then find the budget card (in the Monthly or Weekly tab).</li>
+          <li>Tap the ⋮ button on the card (next to Edit and Delete), then pick Rename.</li>
+          <li>Fill in Budget name (e.g. Food for the month), then tap Save. Clear it and Save to use the name of its category again.</li>
+          <li>That name is used on the card, the summary on Home, the budget warnings, the Compare table and the AI chat answers. You can also fill it in when making a new budget (the Budget name field).</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="anggaran_donut" data-title="Budget donut view" data-keywords="donut anggaran grafik anggaran tampilan anggaran anggaran donut anggaran lingkaran tampilan donut tampilan daftar anggaran budget donut budget chart budget view donut view list or donut">
+        <h3>Budget donut view</h3>
+        <p class="tut-intro">The Budget card on Home can show as a list or as a donut. The donut shows what each budget used in one ring, what is left in the middle, and a legend under it.</p>
+        <ol>
+          <li>Open Home and find the Budget card.</li>
+          <li>Tap the donut icon at the top right of the card. The card becomes one ring: what is left in the middle and a list of each budget under it. A budget past its limit is red and marked LEWAT. With more than three budgets, three show first; tap Show all to see the rest.</li>
+          <li>Tap the list icon in the same place to go back. Your choice is kept on this phone for the profile in use.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="anggaran_urutan" data-title="Budget order" data-keywords="urutan anggaran urutkan anggaran geser anggaran atur urutan anggaran pindah anggaran susun anggaran budget order sort budgets reorder budgets move budget arrange budgets">
+        <h3>Budget order</h3>
+        <p class="tut-intro">Set the order of your monthly and weekly budgets yourself. Home, the Compare table and the donut follow it. The order is kept on your phone and goes with the backup.</p>
+        <ol>
+          <li>Open More › Budgets, then pick the Monthly or Weekly tab.</li>
+          <li>Tap the up-down arrows icon in the header. The budgets show as rows with a handle on the left.</li>
+          <li>Press and drag the handle to move a row. Each change is saved right away. Tap Done when you are finished.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="anggaran_banyak_kategori" data-title="One budget for several categories" data-keywords="gabung anggaran gabungkan anggaran anggaran grup anggaran gabungan gabung kategori anggaran beberapa kategori satu anggaran satu anggaran banyak kategori banyak kategori satu anggaran anggaran beberapa kategori kategori mana saja anggaran ubah kategori anggaran combine budgets group budget merge budgets several categories one budget multiple categories budget one budget for many categories change budget categories">
+        <h3>One budget for several categories</h3>
+        <p class="tut-intro">Put several categories (e.g. Eating out and Groceries) in one budget with one limit and one name. A category can be in only one budget per period, so nothing is ever counted twice.</p>
+        <ol>
+          <li>Open More › Budget, then tap the + button in the header. For a budget that already exists: tap ⋮ on its card, then Change categories.</li>
+          <li>Fill in Budget name if you like (it can stay empty), then tap Category and tick all the categories to put together, then tap Done.</li>
+          <li>A category that is in another budget of that month or week is grey and says &quot;already in budget …&quot;: a category can be in only one budget per period, so nothing is ever counted twice.</li>
+          <li>A category chip can be removed with the × sign; at least one stays. Fill in the limit and Save.</li>
+          <li>The card writes the list of its categories under the name (&quot;Food, Snacks +2&quot;). Tap the card to see the transactions of all those categories.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="anggaran_subkategori" data-title="Count subcategories in a budget" data-keywords="subkategori anggaran hitung subkategori hitung juga subkategori kategori anak anggaran kategori anak anggaran kategori induk anggaran induk semua turunan kategori turunan kategori anggaran subkategori ikut anggaran subkategori tidak terhitung count subcategories include subcategories subcategory budget child categories budget parent category budget subcategories not counted">
+        <h3>Count subcategories in a budget</h3>
+        <p class="tut-intro">For a parent category (one with subcategories), turn on &quot;Also count its subcategories&quot; so spending in all its subcategories counts toward the budget. It starts off. A subcategory that has a budget of its own is not counted in the parent budget.</p>
+        <ol>
+          <li>Open More › Budget, tap the + button in the header (or Edit on the card of a budget that exists).</li>
+          <li>Pick the parent category, one that has subcategories (e.g. Food).</li>
+          <li>Turn on Also count its subcategories. It starts off, and this switch only shows when a chosen category has subcategories. Then fill in the limit and Save.</li>
+          <li>Spending in all its subcategories (every level) counts. A subcategory that has a budget of its own is not counted in the parent budget, and the parent card writes &quot;Without …: has its own budget&quot;.</li>
+          <li>The daily budget has the same switch (the Daily tab), without a name and without several categories.</li>
         </ol>
       </article>
       <article class="tut-card" id="biometrik" data-title="Unlock with fingerprint or face" data-keywords="biometrik sidik jari fingerprint wajah face id face unlock kunci sidik jari biometric unlock">
@@ -748,9 +953,9 @@
           <li>Tap Save.</li>
         </ol>
       </article>
-      <article class="tut-card" id="ubah_nama" data-title="Change your name and profile photo" data-keywords="ubah nama ganti nama nama panggilan edit profil foto profil ganti foto avatar sembunyikan nama sembunyikan email lihat profil change name profile photo edit profile hide name">
+      <article class="tut-card" id="ubah_nama" data-title="Change your name and profile photo" data-keywords="ubah nama ganti nama nama panggilan edit profil foto profil ganti foto avatar avatar ekspresi avatar berpakaian avatar atribut mascot profile picture sembunyikan nama sembunyikan email lihat profil change name profile photo edit profile hide name">
         <h3>Change your name and profile photo</h3>
-        <p class="tut-intro">Change your nickname, pick a profile photo, or hide the name and email on the profile card.</p>
+        <p class="tut-intro">Change your nickname, pick a profile photo (the mascot comes with a few looks, one wearing what you own), or hide the name and email on the profile card.</p>
         <ol>
           <li>Open More. On the profile card at the top tap the pencil icon (Rename), or Add Name if there is none.</li>
           <li>Write your Nickname and tap Save.</li>
@@ -771,6 +976,8 @@
         <ol>
           <li>Open More, scroll down, then tap Reset Account and press and hold Hold to Reset Account until it finishes (Keep holding...).</li>
           <li>All transactions, wallets, categories, budgets, assets and debts in this account are deleted for good. The account stays.</li>
+          <li>Offline account: only the data on this phone is deleted. Online account: the data on this phone and online is deleted too (every profile, businesses included), other phones using this account become empty too, and there is one more confirmation. Shared wallets are not deleted.</li>
+          <li>Online account: the copy on the server is kept for 7 days. Within 7 days you can bring it back from More, Sync, Restore data. After that it is deleted for good.</li>
           <li>If unsure, make a Google Drive backup first.</li>
         </ol>
       </article>
@@ -781,6 +988,7 @@
           <li>Open More, scroll down, then tap Delete Account.</li>
           <li>Type HAPUS to confirm, then tap Delete Account.</li>
           <li>The local data of this account is deleted too and cannot be brought back. To only empty the data, use Reset Account.</li>
+          <li>The confirmation names the shared wallets you own: each moves to the longest standing member, or is deleted when there is no other member. Your records in shared wallets that stay show as Former member; the balances of others do not change and what is left on your name cannot be used by anybody.</li>
         </ol>
       </article>
       <article class="tut-card" id="cari_menu" data-title="Search the menu in More" data-keywords="cari menu cari fitur search menu search menu tidak ketemu di mana menu find a menu mencari">
@@ -790,6 +998,16 @@
           <li>In More tap the magnifier icon at the top right.</li>
           <li>Type the name of the menu, e.g. pin or payday. The list narrows as you type.</li>
           <li>If nothing is found, tap Ask Artosku AI.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="urutan_wallet" data-title="Set the wallet order" data-keywords="urutan wallet susun wallet wallet paling sering wallet paling sering dipakai urutan dompet urutan sendiri wallet order sort wallets most used wallet">
+        <h3>Set the wallet order</h3>
+        <p class="tut-intro">Choose the wallet order in every picker: most used first, or the same as on Home.</p>
+        <ol>
+          <li>Open More › Wallets. At the top is the Wallet order in pickers card.</li>
+          <li>Pick Most used: your own wallets that you record most come first, then shared wallets of others.</li>
+          <li>Turn on Count all members too to count what other members record.</li>
+          <li>Or pick Own order: the same as the wallet order on Home.</li>
         </ol>
       </article>
       <article class="tut-card" id="kelola_langganan" data-title="Manage, cancel or restore a subscription" data-keywords="kelola langganan batalkan langganan berhenti langganan cancel subscription pulihkan pembelian restore purchase langganan di play store bulanan tahunan paket saat ini naik paket manage subscription monthly yearly">
@@ -826,6 +1044,27 @@
           <li>Open More › Handbook. The website opens in the browser.</li>
           <li>Look up the feature you want to learn in the search box, or pick from the Start here list.</li>
           <li>Want a short guide played right on a menu screen? That is the Guide center, or the ? button of that menu.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="demo_mode_bisnis" data-title="See the Business Mode demo (Proud Chicken)" data-keywords="demo bisnis demo mode bisnis coba mode bisnis contoh bisnis lihat fitur bisnis lihat fitur bisnis sebelum langganan proud chicken mode bisnis isinya apa isi mode bisnis lihat dulu mode bisnis beli kucing dalam karung business demo business mode demo try business mode sample business see business features before subscribing what is in business mode preview business mode">
+        <h3>See the Business Mode demo (Proud Chicken)</h3>
+        <p class="tut-intro">A sample business, &quot;Proud Chicken&quot;, with 2 months of data in every Business Mode feature (sales, receipts, stock, pre-orders, reports). For looking only: nothing can be recorded. It opens without Max, to look before subscribing.</p>
+        <ol>
+          <li>Tap the profile button at the top (it says Personal) to open the profile list.</li>
+          <li>Pick Proud Chicken (it says &quot;Tap to see the Business Mode features&quot;). It is open to Free accounts, no Max needed.</li>
+          <li>Look around every feature: sales, receipts, stock, pre-orders, reports. 2 months of data up to today. Everything is for looking only: tapping Save shows the This is a demo card.</li>
+          <li>Want to leave? Tap Leave demo in the strip at the top of Home. Demo data is not in backups or exports.</li>
+          <li>Demo hidden? Open More › Business Mode and tap See the Business Mode demo. To hide it: tap ⋮ on the Proud Chicken row and pick Hide demo.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="video_tutorial" data-title="Videos: how to start in Personal Mode and the Business Mode demo" data-keywords="video video tutorial tutorial youtube cara pakai cara mulai video cara mulai video demo video demo mode bisnis demo bisnis video bisnis contoh mode bisnis tonton video tutorial video how to start watch video demo video business demo video getting started video">
+        <h3>Videos: how to start in Personal Mode and the Business Mode demo</h3>
+        <p class="tut-intro">Two short YouTube videos: how to start with Artosku in Personal Mode, and a demo of the Business Mode features. The buttons only show when the videos are available.</p>
+        <ol>
+          <li>Open More › Videos. There are How to start in Personal Mode and the Business Mode demo video; tap one and the video opens in the YouTube app.</li>
+          <li>New account: the starter card on Home has a Watch the how-to-start video link.</li>
+          <li>Want the Business Mode demo: tap ⋮ on the Proud Chicken row in the profile list, or the Watch the Business Mode demo video link in step 1 of New business.</li>
+          <li>The video buttons only show when the videos are available.</li>
         </ol>
       </article>
       <article class="tut-card" id="ikuti_artosku" data-title="Follow Artosku on social media" data-keywords="ikuti artosku instagram tiktok threads youtube media sosial sosmed follow social media akun resmi">
@@ -890,6 +1129,31 @@
           <li>A category can have a monthly AND a weekly limit; they stand apart and are never added. You are reminded at 90% and when it is passed.</li>
         </ol>
       </article>
+      <article class="tut-card" id="gabung_kategori_anggaran" data-title="One budget for several categories" data-keywords="satu anggaran untuk beberapa kategori gabung anggaran makan di luar dan belanja dapur gabungkan kategori jadi satu anggaran anggaran gabungan beberapa kategori batas gabungan beberapa kategori satu batas untuk dua kategori satu anggaran untuk makanan dan jajan anggaran makan gabung belanja dapur kategori mana saja masuk anggaran anggaran induk dan subkategorinya one budget for several categories combine categories into one budget one budget for eating out and groceries group several categories in a budget one limit for two categories budget for a parent category and its subcategories">
+        <h3>One budget for several categories</h3>
+        <ol>
+          <li>Open More › Budget, then tap the + button in the header (a budget that exists: tap ⋮ on its card, then Change categories).</li>
+          <li>Fill in Budget name (e.g. Food for the month), then tap Category, tick all the categories to put together, and tap Done. A grey one is in another budget of that period already.</li>
+          <li>If a chosen category is a parent (has subcategories), turn on Also count its subcategories so all its subcategories count too. It starts off.</li>
+          <li>Fill in the limit and Save. Every expense is counted once; a subcategory that has a budget of its own is not counted in the parent budget.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="lihat_isi_mode_bisnis" data-title="What is in Business Mode? Look before you subscribe" data-keywords="mode bisnis isinya apa isi mode bisnis apa saja mau lihat mode bisnis dulu bisa coba mode bisnis dulu lihat fitur bisnis sebelum langganan mau lihat contoh mode bisnis demo mode bisnis coba mode bisnis gratis contoh bisnis di artosku what is in business mode can i try business mode first see business mode before subscribing business mode demo show me business mode try business mode for free sample business in artosku">
+        <h3>What is in Business Mode? Look before you subscribe</h3>
+        <ol>
+          <li>Tap the profile button at the top (it says Personal), then pick Proud Chicken. It works for Free accounts, no subscription.</li>
+          <li>It is a sample business with 2 months of data: sales, receipts, stock, pre-orders, reports. For looking only: tapping Save shows the This is a demo card.</li>
+          <li>Like it? Tap See plans on that card to subscribe to Max, then make your own business. Leave the demo with the Leave demo button at the top of Home.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="bisnis_tidak_bisa_dicatat" data-title="Why can I not record in my business?" data-keywords="kenapa bisnis saya tidak bisa dicatat kenapa bisnisku tidak bisa dicatat bisnis hanya lihat bisnis tidak bisa mencatat mode bisnis tidak bisa dipakai mode bisnis hanya bisa dilihat mode bisnis khusus max kenapa mode bisnis terkunci pro tidak bisa mode bisnis bisnis saya baca saja why can i not record in my business business is view only business mode is read only cannot add sale in business business mode max only why is business mode locked pro cannot use business mode">
+        <h3>Why can I not record in my business?</h3>
+        <ol>
+          <li>From 1 December 2026 Business Mode is for the Max plan only. A Pro that used Business Mode before that date can still record until the end of its subscription period.</li>
+          <li>After that your business can only be viewed and exported. Its data is not deleted.</li>
+          <li>Open More › Subscription and pick the Max plan to record again.</li>
+        </ol>
+      </article>
       <article class="tut-card" id="batasi_jajan_harian" data-title="Limit snacks per day, different on the weekend" data-keywords="batasi jajan per hari batasi jajan tiap hari batas jajan per hari batas jajan harian batasi jajan harian jajan beda di akhir pekan jajan akhir pekan beda batas jajan akhir pekan batasi makan per hari batas makan per hari anggaran harian beda akhir pekan batas harian beda akhir pekan batas beda hari jumat batas pengeluaran beda tiap hari limit snacks per day daily snack limit different limit on the weekend weekend spending limit limit per day weekend daily limit different on weekends">
         <h3>Limit snacks per day, different on the weekend</h3>
         <ol>
@@ -916,6 +1180,15 @@
           <li>Pick Expense, fill in the Amount, the source wallet and a Category (e.g. Pocket money). Add a Note, e.g. &quot;Pocket money for Rani&quot;.</li>
           <li>Pick Frequency Monthly (or Weekly), set Start from to the day you usually give it, and Remind how many days before.</li>
           <li>Save. Artosku records it automatically on each due date and reminds you. You still hand over the money yourself.</li>
+        </ol>
+      </article>
+      <article class="tut-card" id="transfer_berulang" data-title="Move or send money automatically every period" data-keywords="transfer berulang transfer rutin transfer otomatis kirim uang tiap bulan kirim rutin ke kontak pindah dana otomatis pindah ke tabungan tiap bulan pindah pocket otomatis recurring transfer automatic transfer send money every month move money every month standing order">
+        <h3>Move or send money automatically every period</h3>
+        <ol>
+          <li>Open More › Recurring Transactions, then tap Add recurring transaction.</li>
+          <li>Pick Transfer, fill in the Amount, then From (the source wallet or pocket) and To (the destination wallet or pocket, or an Artosku contact for a send).</li>
+          <li>If To is a contact, also pick the expense Category. The source and the destination cannot be the same.</li>
+          <li>Pick Frequency, Start from and Remind how many days before, then Save. On the card and the list a transfer is marked Transfer and a send is marked Kirim.</li>
         </ol>
       </article>
       <article class="tut-card" id="nabung_otomatis" data-title="Saving every payday" data-keywords="nabung otomatis nabung tiap gajian nabung tiap bulan nabung rutin tabung otomatis tabungan otomatis sisihkan tiap gajian sisihkan tiap bulan auto saving automatic savings save every month save every payday recurring savings">
@@ -1231,7 +1504,7 @@
           <li>Turn on Show on Home to see the progress each day.</li>
         </ol>
       </article>
-      <article class="tut-card" id="bisnis_profil" data-title="Business profile (name, logo, address, number)" data-keywords="profil usaha nama usaha nama toko logo logo nota alamat alamat toko nomor wa nomor telepon no hp usaha jenis usaha warna usaha business profile address phone number">
+      <article class="tut-card" id="bisnis_profil" data-title="Business profile (name, logo, address, number)" data-keywords="profil usaha nama usaha nama toko logo logo nota logo di nota pasang logo di nota cara pasang logo di nota alamat alamat toko nomor wa nomor telepon no hp usaha jenis usaha warna usaha business profile address phone number">
         <h3>Business profile (name, logo, address, number) <span class="tut-badge">Pro</span></h3>
         <p class="tut-intro">Business name, logo, WhatsApp number, address, kind of business and colour. Used on the receipt and reports.</p>
         <ol>
@@ -1356,14 +1629,14 @@
           <li>Follow your phone prompt to place the widget on the home screen.</li>
         </ol>
       </article>
-      <article class="tut-card" id="preorder" data-title="Pre-order (orders picked up later, deposit, calendar)" data-keywords="pre-order preorder po pesanan pesan dulu dp uang muka booking tempahan kue ulang tahun katering hampers diambil nanti kalender pesanan yang harus dibuat rekap produksi order for later deposit down payment pickup">
+      <article class="tut-card" id="preorder" data-title="Pre-order (orders picked up later, deposit, calendar)" data-keywords="ubah pre-order revisi pesanan tambah barang pesanan ganti jumlah pesanan ubah pesanan edit pre-order change pre-order change order items pre-order preorder po pesanan pesan dulu dp uang muka booking tempahan kue ulang tahun katering hampers diambil nanti kalender pesanan yang harus dibuat rekap produksi order for later deposit down payment pickup">
         <h3>Pre-order (orders picked up later, deposit, calendar) <span class="tut-badge">Pro</span></h3>
         <p class="tut-intro">Take orders for a certain date with a deposit, see them on a calendar, see what has to be made, then finish them into a receipt.</p>
         <ol>
-          <li>On the Business Home tap Sell, pick the products, then tap Pay.</li>
-          <li>Tap Order picked up later (pre-order). Fill in the date and time, Pickup or Delivery, the deposit (None yet, 50%, Paid in full, or Set), the Buyer name and the Order note, then tap Save order.</li>
+          <li>On the Business Home tap Sell, pick the products. If there is a discount or a delivery charge, tap Discount or Delivery in the cart, then tap Pay.</li>
+          <li>Tap Order picked up later (pre-order). The total, the deposit and what is left already use the discount and the delivery (the order detail shows Discount and Delivery lines). Fill in Fill in the date and time, Pickup or Delivery, the deposit (None yet, 50%, Paid in full, or Set), the Buyer name and the Order note, then tap Save order.</li>
           <li>See all orders under More › Pre-order: the Calendar tab (the number is how many orders, tap a date; Recap to make for what has to be made) or the List (Upcoming, No DP, Done, Cancelled).</li>
-          <li>Tap an order: tap the steps Making then Ready, Google Calendar to add it to your calendar, Order proof (PDF, Photo or Text) for the buyer, Remind on WA to the buyer. Done · receive the rest makes the receipt on the pickup day; the deposit becomes part of it.</li>
+          <li>Tap an order: tap the steps Making then Ready, ⋮ › Change items to revise what is ordered (items, quantities, prices, Discount, Delivery; then Save changes, the deposit stays, and if the total gets lower than the deposit the difference can go back to the buyer), Google Calendar to add it to your calendar, Order proof (PDF, Photo or Text) for the buyer, Remind on WA to the buyer. Done · receive the rest makes the receipt on the pickup day; the deposit becomes part of it.</li>
           <li>Cancel: the ⋮ menu › Cancel, then pick what happens to the deposit: Refunded, Forfeited (becomes Other income), or Partly. Move date is in ⋮ too.</li>
         </ol>
       </article>
@@ -1474,7 +1747,7 @@
       <article class="tut-card" id="mulai_jualan" data-title="Making your first sale" data-keywords="mulai jualan jualan pertama penjualan pertama pertama kali jualan mulai usaha baru mulai usaha catat jualan pertama first sale start selling start my business record my first sale getting started with sales">
         <h3>Making your first sale <span class="tut-badge">Pro</span></h3>
         <ol>
-          <li>Open More › Switch profile, then create a new business (or pick yours) and follow the setup.</li>
+          <li>Open More › Switch profile, then tap New business (or pick yours). Step 1: name and kind of business. Step 2: tick where the sales money goes; fill in Starting capital if any, then pick From (personal wallet) and Goes to (a ticked business wallet). Step 3: pick a colour, then Open shop. The kind and colour are chosen once and never asked again.</li>
           <li>Add products: More › Products and Stock › Add product (name, selling price, cost, stock if tracked).</li>
           <li>On the Business Home tap Sell, tap the product (or Custom item), then Pay and pick Cash, Transfer or QRIS.</li>
           <li>On the Sale saved screen: Invoice, WA to send it to the buyer, or Sell again.</li>
@@ -1545,7 +1818,7 @@
       <article class="tut-card" id="terima_pesanan_dp" data-title="Taking an order for a certain date with a deposit" data-keywords="terima pesanan kue terima pesanan dengan dp pesanan kue ulang tahun pesanan untuk tanggal pesanan katering pesanan hampers pre order kue catat dp pesanan terima dp take an order with a deposit order for a date cake order catering order take a pre-order">
         <h3>Taking an order for a certain date with a deposit <span class="tut-badge">Pro</span></h3>
         <ol>
-          <li>On the Business Home tap Sell, pick the products, tap Pay, then Order picked up later (pre-order).</li>
+          <li>On the Business Home tap Sell, pick the products, tap Discount or Delivery in the cart if needed, tap Pay, then Order picked up later (pre-order).</li>
           <li>Fill in the pickup date and time, Pickup or Delivery, the deposit (e.g. 50%), the Buyer name and the Order note (e.g. what is written on the cake). Tap Save order · deposit.</li>
           <li>See the date under More › Pre-order › Calendar; Recap to make shows what has to be made.</li>
           <li>At pickup open the order and tap Done · receive the rest. The receipt is made on the pickup day and the deposit becomes part of it.</li>
