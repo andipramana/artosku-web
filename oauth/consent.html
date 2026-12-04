@@ -27,6 +27,10 @@
   .consent__error { color: #b3261e; font-weight: 600; }
   .consent__small { font-size: .875rem; opacity: .8; }
   .consent__divider { text-align: center; margin: 1rem 0; opacity: .7; }
+  .consent__actions--one { grid-template-columns: 1fr; }
+  #continueButton { white-space: normal; word-break: break-word; line-height: 1.35; }
+  .consent__link { background: none; border: 0; padding: .4rem 0; font: inherit; font-weight: 600; color: inherit; text-decoration: underline; cursor: pointer; }
+  .consent__center { text-align: center; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -40,6 +44,15 @@
       <h1>Tautan tidak bisa dipakai</h1>
       <p id="problemText"></p>
       <p class="consent__small">Mulai lagi dari aplikasi Claude: Pengaturan, Konektor, lalu Artosku.</p>
+    </section>
+
+    <section id="known" hidden>
+      <h1>Sambungkan akun yang mana?</h1>
+      <p>Browser ini masih masuk ke Artosku. Pilih akun yang mau kamu sambungkan.</p>
+      <div class="consent__actions consent__actions--one">
+        <button class="btn btn--primary" type="button" id="continueButton"><span>Lanjut sebagai <span id="knownEmail"></span></span></button>
+      </div>
+      <p class="consent__center"><button class="consent__link" type="button" id="otherButton">Pakai akun lain</button></p>
     </section>
 
     <section id="login" hidden>
@@ -63,7 +76,8 @@
 
     <section id="ask" hidden>
       <h1><span id="clientName">Claude</span> ingin tersambung ke akun Artosku-mu</h1>
-      <p>Kamu masuk sebagai <span class="consent__who" id="userEmail"></span>.</p>
+      <p>Kamu masuk sebagai <span class="consent__who" id="userEmail"></span>.<br />
+        <button class="consent__link" type="button" id="switchButton">Bukan kamu? Ganti akun</button></p>
       <p>Kalau kamu izinkan, Claude bisa:</p>
       <ul>
         <li>membaca saldo, transaksi, anggaran, laporan, utang, cicilan, tabungan, daftar belanja, data Mode Bisnis, dan wallet bersama;</li>
@@ -92,7 +106,7 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 
 const $ = (id) => document.getElementById(id);
 const show = (id) => {
-  for (const s of ['loading', 'problem', 'login', 'ask']) $(s).hidden = s !== id;
+  for (const s of ['loading', 'problem', 'known', 'login', 'ask']) $(s).hidden = s !== id;
 };
 
 // not inside another page (clickjacking): GitHub Pages cannot send frame headers, so the page checks itself
@@ -102,6 +116,8 @@ if (window.top !== window.self) {
 }
 
 const authorizationId = new URLSearchParams(location.search).get('authorization_id');
+// set while the browser is away at Google, so the account chosen there is not asked about again on the way back
+const SIGNING_IN = 'artosku_consent_signing_in';
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
 
 function problem(text) {
@@ -117,7 +133,7 @@ function redirectTo(url) {
 async function loadDetails() {
   const { data, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId);
   if (error || !data) {
-    problem('Permintaan izin ini sudah tidak berlaku atau tidak ditemukan.');
+    problem('Permintaan izin ini sudah tidak berlaku, tidak ditemukan, atau sudah dibuka dengan akun lain.');
     return;
   }
   if (data.redirect_url) {
@@ -140,13 +156,41 @@ async function start() {
     problem('Alamat ini tidak memuat nomor permintaan izin.');
     return;
   }
+  const justSignedIn = sessionStorage.getItem(SIGNING_IN) === authorizationId;
+  sessionStorage.removeItem(SIGNING_IN);
+  // waits for the return from Google as well
   const { data } = await supabase.auth.getSession();
   if (!data.session) {
     show('login');
     return;
   }
-  await loadDetails();
+  if (justSignedIn) {
+    await loadDetails();
+    return;
+  }
+  // A session kept by this browser: ask first which account is meant. Nothing about the request is read before that,
+  // because for an account that allowed it once Auth answers with the address to go on to and the page would be gone.
+  $('knownEmail').textContent = (data.session.user && data.session.user.email) || 'akun ini';
+  show('known');
 }
+
+// signs this browser out only (the app on the phone stays signed in), then asks for another account
+async function otherAccount() {
+  show('loading');
+  await supabase.auth.signOut({ scope: 'local' });
+  $('email').value = '';
+  $('password').value = '';
+  $('loginError').hidden = true;
+  $('loginButton').disabled = false;
+  show('login');
+}
+
+$('continueButton').addEventListener('click', async () => {
+  show('loading');
+  await loadDetails();
+});
+$('otherButton').addEventListener('click', otherAccount);
+$('switchButton').addEventListener('click', otherAccount);
 
 async function answer(approve) {
   $('approveButton').disabled = true;
@@ -184,13 +228,9 @@ $('loginForm').addEventListener('submit', async (event) => {
 });
 
 $('googleButton').addEventListener('click', async () => {
-  // comes back to this same address (with the request number), and Auth finishes the sign-in here
-  await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname + '?authorization_id=' + encodeURIComponent(authorizationId) } });
-});
-
-// after the return from Google the session appears; then go on
-supabase.auth.onAuthStateChange((event) => {
-  if (event === 'SIGNED_IN' && authorizationId && $('ask').hidden) loadDetails();
+  // comes back to this same address (with the request number), and Auth finishes the sign-in here; Google asks which account
+  sessionStorage.setItem(SIGNING_IN, authorizationId);
+  await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname + '?authorization_id=' + encodeURIComponent(authorizationId), queryParams: { prompt: 'select_account' } } });
 });
 
 start();
