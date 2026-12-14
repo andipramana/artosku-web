@@ -650,7 +650,7 @@ def fill_all(t):
 
 
 # Claude (MCP) on top and the online mode (Task 185). The two connection values are public: the app shows them as well.
-CLAUDE_SERVER = 'https://artosku-mcp.vercel.app/mcp'
+CLAUDE_SERVER = 'https://mcp.artosku.my.id/mcp'
 CLAUDE_CLIENT = 'c00704ce-b70d-46b8-b405-07a21cffc4c7'
 
 CLAUDE_TEXT = {
