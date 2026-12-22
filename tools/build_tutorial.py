@@ -293,6 +293,9 @@ def load_catalog(app_dir):
             if not isinstance(c, Call) or c.name != "AppFeature":
                 raise RuntimeError("isi %s bukan AppFeature (%r)" % (listname, c))
             a = c.args
+            # hidden in the app while its switch is off (chatgpt_connect), so not on the web either
+            if isinstance(a["id"], Ident) and a["id"].name == "chatgptFeatureId":
+                continue
             features.append({
                 "id": a["id"],
                 "emoji": a.get("emoji", ""),
