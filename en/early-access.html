@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="refresh" content="0; url=https://play.google.com/store/apps/details?id=com.artosku" />
+<noscript><meta http-equiv="refresh" content="0; url=https://play.google.com/store/apps/details?id=com.artosku" /></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Download Artosku — Google Play</title>
 <meta name="description" content="Artosku is now available on Google Play. Download it now." />
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://artosku.my.id/en/early-access.html" />
 <link rel="stylesheet" href="../css/styles.css" />
 </head>
-<body class="page-early-access">
+<body class="page-early-access" data-redirect="https://play.google.com/store/apps/details?id=com.artosku">
 
 <header class="navbar is-scrolled" id="navbar">
   <div class="container navbar__inner">
@@ -57,5 +57,7 @@
 </footer>
 
 <script src="../js/main.js"></script>
+<script src="../js/visit.js"></script>
+<script>setTimeout(function(){location.replace(document.body.getAttribute("data-redirect"))},1500)</script>
 </body>
 </html>

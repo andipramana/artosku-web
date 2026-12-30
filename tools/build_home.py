@@ -578,6 +578,7 @@ TEMPLATE = r'''<!doctype html>
 <script src="{{asset}}js/theme.js" defer></script>
 <script src="{{asset}}js/minyam-sound.js" defer></script>
 <script src="{{asset}}js/home.js" defer></script>
+<script src="{{asset}}js/visit.js" defer></script>
 </body>
 </html>
 '''
