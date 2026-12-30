@@ -52,7 +52,10 @@
   // one visit per browser session; the source is remembered until the Play button is tapped
   var source = '', seen = false;
   try { source = sessionStorage.getItem(STORE) || ''; seen = !!source; } catch (e) { /* private window */ }
-  if (!source) {
+  // another of our links opened in the same tab is a new visit of that source; reloading the same address is not
+  var named = clean(new URLSearchParams(location.search).get('s'));
+  if (!source || (named && named !== source)) {
+    seen = false;
     source = detect();
     try { sessionStorage.setItem(STORE, source); } catch (e) { /* private window */ }
   }
@@ -77,12 +80,12 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate);
   else decorate();
 
-  // the early-access page sends people on to the store: count first, wait at most 300 ms
+  // the early-access page sends people on to the store: that is a visit and a Play tap; count, but wait at most 300 ms
   var to = document.body && document.body.getAttribute('data-redirect');
   if (to) {
     var gone = false;
     var go = function () { if (!gone) { gone = true; location.replace(withReferrer(to)); } };
-    counted.then(go);
+    counted.then(function () { return hit('play', source); }).then(go);
     setTimeout(go, 300);
   }
 })();

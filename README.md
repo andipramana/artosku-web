@@ -50,3 +50,9 @@ Beberapa bagian dari brief awal sengaja tidak dipakai supaya halaman ini tidak m
 - **Tidak ada testimoni palsu** — diganti dengan catatan singkat dari pembuat aplikasi.
 
 Kalau nanti ada data nyata (rilis di Play Store, jumlah pengguna, testimoni asli), bagian-bagian itu bisa ditambahkan.
+
+## Peringatan: jangan jalankan generator
+
+`tools/build_home.py` dan `tools/build_tutorial.py` sudah tidak sama dengan halaman yang terbit (per 2026-12-31 menjalankannya menghapus sebagian besar isi tutorial). Sampai dibereskan, ubah halaman terbit langsung dan samakan templatnya.
+
+`js/visit.js` menghitung kunjungan dan ketukan Play per sumber (`?s=<kode>`); halaman baru harus memuatnya.
